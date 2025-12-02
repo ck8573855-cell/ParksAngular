@@ -1,0 +1,106 @@
+<!-- <form #AddForm="ngForm">
+    <label>:שם הגינה</label><br>
+    <input type="text" [(ngModel)]="newPark.name" name="Nname" required #NameId="ngModel"><br>
+
+    @if (NameId.invalid && AddForm.submitted) {
+    @if (NameId.errors?.['required']) {
+    <span style="color: red;">זהו שדה חובה</span>
+    }
+    }
+    <label>:תיאור בקצרה</label><br>
+    <input type="text" [(ngModel)]="newPark.desc" name="Ndesc" required #DescId="ngModel"><br>
+        @if (DescId.invalid && AddForm.submitted) {
+    @if (DescId.errors?.['required']) {
+    <span style="color: red;">זהו שדה חובה</span>
+    }
+    }
+    <label>:כתובת</label><br>
+    <input type="text" [(ngModel)]="newPark.address" name="Naddress" required #AddressId="ngModel"><br>
+
+        @if (AddressId.invalid && AddForm.submitted) {
+    @if (AddressId.errors?.['required']) {
+    <span style="color: red;">זהו שדה חובה</span>
+    }
+    }
+
+
+    <label>עיר:</label>
+    <select [(ngModel)]="newPark.city.id" name="Ncity" required #CityId="ngModel"><br>
+        @for(city of citiesList; track city.id) {
+        <option [value]="city.id">{{city.name}}</option><br>
+        }
+    </select>
+    
+
+    <br>
+
+        @if (CityId.invalid && AddForm.submitted) {
+    @if (CityId.errors?.['required']) {
+    <span style="color: red;">זהו שדה חובה</span>
+    }
+    }
+    <input type="text" [(ngModel)]="newCity.name" name="NcityName"  #CityNameId="ngModel"><br>
+    <button click="addCity()">הוסף עיר חדשה</button><br>
+
+    <label>:שתף תמונה</label><br>
+    <input type="file" name="Nfile" (change)="onFileSelected($event)" required><br>
+
+    <button (click)="addPark()" [disabled]="AddForm.invalid">הוספת הגינה</button>
+</form> -->
+
+
+
+
+
+<header class="header-container">
+    <div class="header-content">
+        <h1 class="logo">PARK SHARE <span class="highlight">VIBE</span></h1>
+    </div>
+</header>
+
+
+
+<div class="add-park-form">
+    <form #AddForm="ngForm">
+        <label class="form-label">Garden Name:</label>
+        <input class="form-input" type="text" [(ngModel)]="newPark.name" name="Nname" required #NameId="ngModel">
+        @if (NameId.invalid && AddForm.submitted) {
+            @if (NameId.errors?.['required']) {
+                <span class="error-msg">This field is required</span>
+            }
+        }
+
+        <label class="form-label">Short Description:</label>
+        <input class="form-input" type="text" [(ngModel)]="newPark.desc" name="Ndesc" required #DescId="ngModel">
+        @if (DescId.invalid && AddForm.submitted) {
+            @if (DescId.errors?.['required']) {
+                <span class="error-msg">This field is required</span>
+            }
+        }
+
+        <label class="form-label">Address:</label>
+        <input class="form-input" type="text" [(ngModel)]="newPark.address" name="Naddress" required #AddressId="ngModel">
+        @if (AddressId.invalid && AddForm.submitted) {
+            @if (AddressId.errors?.['required']) {
+                <span class="error-msg">This field is required</span>
+            }
+        }
+
+        <label class="form-label">City:</label>
+        <select class="form-select" [(ngModel)]="newPark.city.id" name="Ncity" required #CityId="ngModel">
+            @for(city of citiesList; track city.id) {
+                <option [value]="city.id">{{city.name}}</option>
+            }
+        </select>
+        @if (CityId.invalid && AddForm.submitted) {
+            @if (CityId.errors?.['required']) {
+                <span class="error-msg">This field is required</span>
+            }
+        }
+
+        <label class="form-label">Upload Image:</label>
+        <input class="form-file" type="file" name="Nfile" (change)="onFileSelected($event)" required>
+
+        <button class="submit-button primary-action" (click)="addPark()" [disabled]="AddForm.invalid">Add Garden</button>
+    </form>
+</div>

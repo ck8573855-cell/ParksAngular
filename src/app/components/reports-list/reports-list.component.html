@@ -1,0 +1,11 @@
+@if (reportsList && reportsList.length > 0) {
+@for(report of reportsList; track $index)
+{
+    <h2>satisfaction: {{report.satisfaction}}</h2> 
+    <h2>remark: {{report.freeText}}</h2>
+    <h2>upload date: {{report.reportingDate}}</h2>
+    <h2>user: {{report.userDTO.name}}</h2>
+    <br>
+ }
+
+}

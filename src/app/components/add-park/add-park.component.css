@@ -1,0 +1,135 @@
+/* ================= HEADER (unchanged from parks page, without buttons) ================= */
+
+.header-container {
+    width: 100%;
+    background: linear-gradient(135deg, #4caf50, #2e7d32);
+    padding: 18px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+
+.highlight {
+    color: #d6ffcb;
+}
+
+/* ================= FORM CONTAINER ================= */
+
+.add-park-form {
+    width: 50%;
+    margin: 40px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 0.6s ease;
+    color: #054c2b;
+}
+
+/* ================= LABELS ================= */
+
+.form-label {
+    display: block;
+    font-weight: 700;
+    font-size: 22px;
+    margin-bottom: 6px;
+    margin-top: 18px;
+    color: #0b6334;
+    text-align: left;
+}
+
+/* ================= INPUTS ================= */
+
+.form-input,
+.form-select {
+    width: 100%;
+    padding: 14px;
+    font-size: 17px;
+    border-radius: 10px;
+    border: 1px solid #a9e6c1;
+    background: #f4fff7;
+    margin-bottom: 16px;
+    transition: 0.25s ease;
+}
+
+.form-input:focus,
+.form-select:focus {
+    outline: none;
+    border-color: #2e8b57;
+    box-shadow: 0 0 8px #b6ffce;
+}
+
+/* ================= FILE INPUT (styled button) ================= */
+
+.form-file {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: #e8fcef;
+    border: 2px dashed #8edfb3;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.25s;
+    font-weight: 600;
+}
+
+.form-file:hover {
+    background: #d7ffeb;
+}
+
+/* ================= ERROR MESSAGES ================= */
+
+.error-msg {
+    color: #d40000;
+    font-size: 15px;
+    margin-top: -10px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* ================= SUBMIT BUTTON ================= */
+
+.submit-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 20px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 10px;
+    background: #34a853;
+    color: white;
+    transition: 0.3s;
+}
+
+.submit-button:hover:not(:disabled) {
+    background: #1f7a38;
+}
+
+.submit-button:disabled {
+    background: #9ddfb8;
+    cursor: not-allowed;
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,190 @@
+<!-- <p>park-details works!</p> -->
+
+<!-- <form [formGroup]="formFeature" >
+    <label>צל:</label>
+    <select name="ratingsBreakdown" formControlName="ratingsBreakdown" id="ratingsBreakdown">
+              <option value="none">אין</option>
+              <option value="little">מעט</option>
+              <option value="enough">מספק</option>
+              <option value="aLot">בשפע</option>
+    </select>
+    <input type="text" formControlName="remark" name="Nremark">
+    <button (click)="onSubmit(formFeature, 1, 'shadow')" [disabled]="formFeature.invalid">עדכן</button>
+</form> -->
+
+
+<!-- מעודכן כאן למטה -->
+
+
+
+<!-- @if(featureForms[1]){
+@for (feature of features; track feature.id) {
+  <form [formGroup]="featureForms[feature.id]">
+    <label>{{ feature.name }}:</label>
+    
+    <select formControlName="ratingsBreakdown">
+      <option value="none">אין</option>
+      <option value="little">מעט</option>
+      <option value="enough">מספק</option>
+      <option value="aLot">בשפע</option>
+    </select>
+
+    <input type="text" formControlName="remark">
+
+    <input type="hidden" formControlName="park"> -->
+
+    <!-- <button type="button" 
+            (click)="onSubmit(featureForms[feature.id], feature.id, feature.name)"
+            [disabled]="featureForms[feature.id].invalid">
+      update {{ feature.name }} -->
+    <!-- </button> -->
+  <!-- </form>
+
+  
+}
+<button (click)="saveAllChanges()" [disabled]="!hasAnyChanges()">save all changes</button>
+
+} -->
+
+<!-- @if(parkToShow){
+<h1>{{ parkToShow.name }}</h1>
+ <img [src]="'data:picture/jpeg;base64,' + parkToShow.imageBase64" alt="תמונת הפארק">
+ <h2>דיווחים אחרונים</h2>
+  <app-reports-list [parkId]="parkToShow.id"></app-reports-list>
+}
+
+<button (click)="showAddReport = true">כתוב חוות דעת</button>
+
+@if (showAddReport) {
+    <app-add-report 
+      [parkId]="parkToShow.id"
+      (reportAdded)="showAddReport = false">
+    </app-add-report>
+  }
+
+
+@if(featureForms[1]){
+  <!-- הכל בתוך מיכל אחד שיושב בתחתית העמוד -->
+  <!-- <div class="bottom-widget">
+    <div class="features-grid">
+      @for (feature of features; track feature.id) {
+        <form [formGroup]="featureForms[feature.id]" class="micro-form">
+          <div class="micro-label">
+            <span class="micro-icon">
+              @switch (feature.id) {
+                @case (1) {🌳}
+                @case (2) {🪑}
+                @case (3) {🎪}
+                @case (4) {🌿}
+                @case (5) {♿}
+                @case (6) {💡}
+              }
+            </span>
+            {{ feature.name }}
+          </div>
+          
+          <select formControlName="ratingsBreakdown" class="micro-select">
+            <option value="none">אין</option>
+            <option value="little">מעט</option>
+            <option value="enough">מספיק</option>
+            <option value="aLot">הרבה</option>
+          </select>
+
+          <input type="text" formControlName="remark" class="micro-input" placeholder="...">
+        </form>
+      }
+    </div>
+
+    <button class="micro-save-btn" (click)="saveAllChanges()" [disabled]="!hasAnyChanges()">
+      שמור הכל
+    </button>
+  </div>
+} --> -->
+  @if (parkToShow) {
+  <h1>{{ parkToShow.name }}</h1>
+
+  <img
+    [src]="'data:picture/jpeg;base64,' + parkToShow.imageBase64"
+    alt="תמונת הפארק"
+  >
+
+  <!-- 🌤️ תיבת מזג אוויר -->
+  <div class="weather-box">
+    <h3>מזג האוויר עכשיו בפארק</h3>
+
+    @if (isLoadingWeather) {
+      <p>טוען מזג אוויר...</p>
+    }
+
+    @if (weatherError) {
+      <p class="error">{{ weatherError }}</p>
+    }
+
+    @if (weather && !isLoadingWeather) {
+      <p>תיאור: {{ weather.description }}</p>
+      <p>טמפרטורה: {{ weather.temperature }}°</p>
+      <p>מרגיש כמו: {{ weather.feelsLike }}°</p>
+      <p>לחות: {{ weather.humidity }}%</p>
+    }
+  </div>
+
+  <h2>דיווחים אחרונים</h2>
+  <app-reports-list [parkId]="parkToShow.id"></app-reports-list>
+}
+
+<button (click)="showAddReport = true">כתוב חוות דעת</button>
+
+@if (showAddReport) {
+  <app-add-report
+    [parkId]="parkToShow.id"
+    (reportAdded)="showAddReport = false">
+  </app-add-report>
+}
+
+@if (featureForms[1]) {
+  <!-- הכל בתוך מיכל אחד שיושב בתחתית העמוד -->
+  <div class="bottom-widget">
+    <div class="features-grid">
+      @for (feature of features; track feature.id) {
+        <form [formGroup]="featureForms[feature.id]" class="micro-form">
+          <div class="micro-label">
+            <span class="micro-icon">
+              @switch (feature.id) {
+                @case (1) {🌳}
+                @case (2) {🪑}
+                @case (3) {🎪}
+                @case (4) {🌿}
+                @case (5) {♿}
+                @case (6) {💡}
+              }
+            </span>
+            {{ feature.name }}
+          </div>
+
+          <select formControlName="ratingsBreakdown" class="micro-select">
+            <option value="none">אין</option>
+            <option value="little">מעט</option>
+            <option value="enough">מספיק</option>
+            <option value="aLot">הרבה</option>
+          </select>
+
+          <input
+            type="text"
+            formControlName="remark"
+            class="micro-input"
+            placeholder="..."
+          >
+        </form>
+      }
+    </div>
+
+    <!-- כפתור ממש קרוב למטה -->
+    <button
+      class="micro-save-btn"
+      (click)="saveAllChanges()"
+      [disabled]="!hasAnyChanges()"
+    >
+      שמור הכל
+    </button>
+  </div>
+}

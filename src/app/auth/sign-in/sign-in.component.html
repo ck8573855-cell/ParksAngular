@@ -1,0 +1,63 @@
+<!-- <h2>Sign In</h2>
+
+<form (ngSubmit)="onSubmit()">
+
+  <div>
+    <label>שם:</label>
+    <input type="text" [(ngModel)]="name" name="name" required>
+  </div> -->
+
+  <!-- <div>
+    <label>אימייל:</label>
+    <input type="email" [(ngModel)]="email" name="email" required>
+  </div>
+
+  <div>
+    <label>סיסמה:</label>
+    <input type="password" [(ngModel)]="password" name="password" required>
+  </div>
+
+  <button type="submit">כניסה</button>
+</form>
+
+<div *ngIf="errorMsg" style="color:red; margin-top:10px;">
+  {{ errorMsg }}
+</div> -->
+
+
+
+<div class="auth-container">
+    
+    <header class="auth-header">
+        <h1 class="logo">PARK SHARE <span class="logo-accent">VIBE</span></h1>
+    </header>
+
+    <div class="sign-in-card">
+        <h2>כניסה</h2>
+
+        <form (ngSubmit)="onSubmit()" class="sign-in-form">
+            
+            <div class="form-group">
+                <label for="email">אימייל:</label>
+                <input type="email" [(ngModel)]="email" name="email" id="email" required placeholder="example@mail.com">
+            </div>
+
+            <div class="form-group">
+                <label for="password">סיסמה:</label>
+                <input type="password" [(ngModel)]="password" name="password" id="password" required placeholder="••••••••">
+            </div>
+
+            <button type="submit" class="submit-button primary-action">כניסה</button>
+        </form>
+
+        <div class="additional-links">
+            <!-- <a href="/forgot-password" class="subtle-link">שכחתי סיסמה</a> -->
+            <a href="/register" class="subtle-link">I don't have an account</a>
+        </div>
+
+
+        <div *ngIf="errorMsg" class="error-message">
+            {{ errorMsg }}
+        </div>
+    </div>
+</div>

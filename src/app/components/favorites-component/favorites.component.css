@@ -1,0 +1,14 @@
+.favorites-container {
+  padding: 20px;
+}
+
+.favorites-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.favorite-card {
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  padding: 12px;
+}

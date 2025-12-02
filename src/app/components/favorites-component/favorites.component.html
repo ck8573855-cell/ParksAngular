@@ -1,0 +1,164 @@
+<!-- <!-- <div class="park-viewer-container green-theme">
+  <header class="site-header vibrant-header">
+    <h1 class="logo">
+      💚 המועדפים שלי
+    </h1>
+    <nav class="main-nav">
+      <button class="nav-button" routerLink="/parks-list">
+        חזרה לכל הפארקים
+      </button>
+    </nav>
+  </header>
+
+  <main class="content-area">
+    <h2 class="page-title">פארקים ששמרת למועדפים</h2>
+
+    <div *ngIf="loading" class="no-parks-message">
+      טוען מועדפים...
+    </div>
+
+    <section *ngIf="!loading && favorites.length > 0" class="parks-grid enhanced-grid">
+      <article *ngFor="let park of favorites" class="park-card lush-card">
+        <div class="card-image-wrapper">
+          <img
+            [src]="'data:picture/jpeg;base64,' + park.imageBase64"
+            alt="Park Image"
+            class="park-image"
+          />
+          <div class="park-city-tag city-badge">
+            {{ park.city.name }}
+          </div>
+        </div>
+
+        <div class="card-content">
+          <h3 class="park-name vibrant-title">{{ park.name }}</h3>
+
+          <div class="detail-group">
+            <p class="detail-item">
+              <span class="detail-label">📍 כתובת:</span>
+              <span class="detail-value">{{ park.address }}</span>
+            </p>
+            <p class="detail-item metadata-item">
+              <span class="detail-label">👤 הועלה על ידי:</span>
+              <span class="detail-value user-name">
+                {{ park.userDTO.name }}
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <div class="metadata-date">
+            📅 תאריך העלאה: {{ park.uploadDate }}
+          </div>
+          <button (click)="openDetails(park)" class="details-button explore-button">
+            כל הדיווחים
+          </button>
+          <button (click)="remove(park)" class="details-button">
+            ❌ הסרה ממועדפים
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <div *ngIf="!loading && favorites.length === 0" class="no-parks-message empty-state">
+      אין עדיין פארקים במועדפים.
+      <p>כשתוסיפי – הם יופיעו כאן 💚</p>
+    </div>
+  </main>
+</div> -->
+<!-- <div class="fav-container">
+  <h1 class="title">💚 המועדפים שלי</h1>
+
+  <button class="back-btn" (click)="back()">חזרה לכל הפארקים</button>
+
+  <h2 class="subtitle">פארקים ששמרת למועדפים</h2>
+
+  @if (loading) {
+    <p>טוען...</p>
+  } @else if (favorites.length === 0) {
+    <p class="empty">אין עדיין פארקים במועדפים 💚</p>
+  } @else {
+    <div class="fav-list">
+      @for (park of favorites; track $index) {
+        <div class="fav-card">
+          <img 
+            [src]="'data:picture/jpeg;base64,' + park.imageBase64" 
+            class="fav-img"
+          />
+
+          <div class="fav-info">
+            <h3>{{ park.name }}</h3>
+            <p>{{ park.address }}</p>
+            <p>עיר: {{ park.city.name }}</p>
+
+            <button (click)="remove(park)" class="remove-btn">
+              ❌ הסר ממועדפים
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div> -->
+<!-- <div class="favorites-container">
+  <h2>💚 המועדפים שלי</h2>
+
+  <button (click)="back()">חזרה לפארקים</button>
+
+  @if (loading) {
+    <p>טוען מועדפים...</p>
+  } @else {
+    @if (favorites && favorites.length > 0) {
+      <section class="favorites-grid">
+        @for (park of favorites; track $index) {
+          <article class="favorite-card">
+            <h3>{{ park.name }}</h3>
+            <p>📍 {{ park.address }}</p>
+            <p>🏙️ {{ park.city.name }}</p>
+
+          <button (click)="remove(park)">הסרה מהמועדפים ❌</button>
+
+<button [routerLink]="['/park-details', park.id]">
+  כל הדיווחים
+</button>
+
+          </article>
+        }
+      </section>
+    } @else {
+      <p>אין לך עדיין פארקים במועדפים.</p>
+    }
+  }
+</div> --> -->
+<div class="favorites-page">
+  <h2>💚 המועדפים שלי</h2>
+
+  <button (click)="back()">חזרה לרשימת הפארקים</button>
+
+  @if (loading) {
+    <p>טוען מועדפים...</p>
+  } @else {
+    @if (favorites && favorites.length > 0) {
+      <section class="favorites-list">
+        @for (park of favorites; track park.id) {
+          <article class="favorite-card">
+            <h3>{{ park.name }}</h3>
+            <p>📍 {{ park.address }}</p>
+            <p>🏙️ {{ park.city.name }}</p>
+
+            <button (click)="openDetails(park)">
+              כל הדוחות על הפארק
+            </button>
+
+            <button (click)="remove(park)">
+              ❌ הסרה מהמועדפים
+            </button>
+          </article>
+        }
+      </section>
+    } @else {
+      <p>אין עדיין פארקים במועדפים.</p>
+    }
+  }
+</div>
